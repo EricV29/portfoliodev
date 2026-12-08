@@ -1,21 +1,26 @@
 ---
 const { props } = Astro.props;
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import imgCertBD from "../images/imgCertBD.webp";
 import imgCertPython from "../images/imgCertPython.webp";
+import imgCertGCloud from "../images/imgCertGCloud.webp";
 import imgGA1 from "../images/GA/imgGA1.webp";
 import imgGA2 from "../images/GA/imgGA2.webp";
 import imgC1 from "../images/Courier/imgC1.webp";
 import imgG1 from "../images/GetRoasted/imgG1.webp";
 import imgL1 from "../images/Linkify/imgL1.webp";
 
+// Versiones para la galería: suficientes para leer el certificado
+const certBDLarge = await getImage({ src: imgCertBD, width: 1600, quality: 50 });
+const certPythonLarge = await getImage({ src: imgCertPython, width: 1600, quality: 50 });
+
 const projectsMedia = {
   projectGA: [imgGA1.src, imgGA2.src],
   projectCourier: [imgC1.src, "https://youtu.be/diI36QvgYzM"],
   projectGetRoasted: [imgG1.src, "https://youtu.be/fMuDNrkS3NQ"],
   projectLinkify: [imgL1.src, "https://www.youtube.com/watch?v=3F_bSRJRXCM"],
-  certBD: [imgCertBD.src],
-  certPython: [imgCertPython.src],
+  certBD: [certBDLarge.src],
+  certPython: [certPythonLarge.src],
 };
 ---
 
@@ -65,7 +70,7 @@ const projectsMedia = {
         >
           <p>Bachillerato con especialidad en programación.</p>
           <p class="text-white">
-            Centro de Estudios Tecnológicos industrial y de servicios <br
+            Centro de Estudios Tecnológicos Industrial y de Servicios <br
               class="hidden md:inline"
             />No. 26.
           </p>
@@ -83,12 +88,37 @@ const projectsMedia = {
         <div
           class="w-75 h-75 snap-center flex-shrink-0 bg-[#111] rounded-3xl flex items-center justify-center text-white p-3 relative z-0 card"
         >
+          <a
+            href="https://www.credly.com/badges/51dff622-5b8f-4bef-abbb-083450d57228"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full h-full"
+            aria-label="Verificar insignia de Google Cloud Computing en Credly"
+          >
+            <Image
+              src={imgCertGCloud}
+              alt="Google Cloud Computing Certificate"
+              class="w-full h-full rounded-2xl object-contain bg-white pt-2 pb-23 btnsa"
+            />
+          </a>
+          <p
+            class="absolute w-full h-25 bottom-0 z-2 text-[20px] p-4 bg-black/50 backdrop-blur-sm rounded-b-3xl pointer-events-none"
+          >
+            Google Cloud Computing Foundations.
+          </p>
+        </div>
+
+        <div
+          class="w-75 h-75 snap-center flex-shrink-0 bg-[#111] rounded-3xl flex items-center justify-center text-white p-3 relative z-0 card"
+        >
           <button
             onclick={`window.loadGalleryImages(${JSON.stringify(projectsMedia.certBD)})`}
             class="w-full h-full"
+            data-preload={certBDLarge.src}
           >
             <Image
               src={imgCertBD}
+              width={600}
               alt="certificateDB"
               class="w-full h-full rounded-2xl object-cover bg-[#707070] z-1 btnsa"
             />
@@ -106,9 +136,11 @@ const projectsMedia = {
           <button
             onclick={`window.loadGalleryImages(${JSON.stringify(projectsMedia.certPython)})`}
             class="w-full h-full"
+            data-preload={certPythonLarge.src}
           >
             <Image
               src={imgCertPython}
+              width={600}
               alt="imgCertPython"
               class="w-full h-full rounded-2xl object-cover bg-[#707070] z-1 btnsa"
             />
