@@ -42,7 +42,7 @@ const PROJECTS = [
   {
     title: "Boutique",
     description:
-      "Sitio web para una boutique de vestidos, diseñado para destacar la identidad del negocio, facilitar la ubicación de la sucursal y optimizar los canales de contacto directo con los clientes",
+      "Sitio web para una boutique de vestidos, diseñado para destacar la identidad del negocio, facilitar la ubicación de la sucursal y optimizar los canales de contacto directo con los clientes.",
     image: imgB1,
     tags: [
       "React",
@@ -93,14 +93,14 @@ const PROJECTS = [
       "Sitio web de negocio local, diseñado para centralizar información sobre productos, ofertas, ubicación y contacto.",
     image: imgJW1,
     tags: ["React", "Tailwind", "TypeScript", "Supabase", "Cloudinary"],
-    link: "https://jotadobleu.netlify.app/",
+    link: "https://jdobleu.netlify.app/",
     media: projectsMedia.projectJotadobleu,
     type: "link",
   },
   {
     title: "Gestión automotriz",
     description:
-      "Plataforma web para refaccionarias que organiza clientes, autos y productos afiliados, facilita la comunicación con los clientes mediante chat y estados de servicio.",
+      "Plataforma web para refaccionarias que organiza clientes, autos y productos afiliados, y facilita la comunicación con los clientes mediante chat y estados de servicio.",
     image: imgGA1,
     tags: ["TypeScript", "Tailwind", "React", "PostgreSQL"],
     media: projectsMedia.projectGA,
@@ -109,7 +109,7 @@ const PROJECTS = [
   {
     title: "IEEE - ESTL STUDENT BRANCH",
     description:
-      "Sitio web de la rama estudiantil de la IEEE para ESTL sección México, diseñada para centralizar información sobre eventos y proyectos.",
+      "Sitio web de la rama estudiantil de la IEEE para ESTL sección México, diseñado para centralizar información sobre eventos y proyectos.",
     image: imgIEEE1,
     tags: ["Astro", "Tailwind"],
     link: "https://ieee-estl.com/",
@@ -159,12 +159,8 @@ const PROJECTS = [
   id="projects"
   class="w-full md:space-y-20 space-y-10 scroll-mt-20 px-4"
 >
-  <div
-    class="w-full h-10 md:h-20 md:text-5xl text-2xl relative text-center flex justify-center items-center"
-  >
-    <span
-      class="absolute z-0 text-[3rem] md:text-[7rem] font-semibold text-gray-200 opacity-10 leading-none select-none"
-    >
+  <div class="w-full h-10 md:h-20 md:text-5xl text-2xl relative text-center flex justify-center items-center">
+    <span class="absolute z-0 text-[3rem] md:text-[7rem] font-semibold text-gray-200 opacity-10 leading-none select-none">
       PROYECTOS
     </span>
     <p class="z-10 font-semibold text-white">
@@ -178,77 +174,75 @@ const PROJECTS = [
     class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-8 no-scrollbar
            md:grid md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 md:gap-10 md:px-0 md:justify-items-center md:py-5"
   >
-    {
-      PROJECTS.map((project) => (
-        <article class="w-full shrink-0 snap-center md:max-w-[400px] bg-[#111] p-4 rounded-[20px] space-y-4 border-l border-t border-white/50 cardp flex flex-col transition-transform">
-          <Image
-            src={project.image}
-            alt={project.title}
-            class="w-full h-[160px] md:h-[250px] object-cover rounded-2xl bg-[#1d1d1d]"
-          />
+    {PROJECTS.map((project) => (
+      <article class="w-full shrink-0 snap-center md:max-w-[400px] bg-[#111] p-4 rounded-[20px] space-y-4 border-l border-t border-white/50 cardp flex flex-col transition-transform">
+        <Image
+          src={project.image}
+          alt={project.title}
+          class="w-full h-[160px] md:h-[250px] object-cover rounded-2xl bg-[#1d1d1d]"
+        />
 
-          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-2">
-            <h3 class="text-lg md:text-xl font-bold text-white leading-tight">
-              {project.title}
-            </h3>
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-2">
+          <h3 class="text-lg md:text-xl font-bold text-white leading-tight">
+            {project.title}
+          </h3>
 
-            <div class="flex gap-2 shrink-0">
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  class="flex justify-center items-center relative btnsa size-9 md:size-12"
-                  aria-label="Github"
-                >
-                  <div class="btns size-full" />
-                  <span class="absolute w-5 md:w-6">
-                    <Github />
-                  </span>
-                </a>
-              )}
+          <div class="flex gap-2 shrink-0">
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                class="flex justify-center items-center relative btnsa size-9 md:size-12"
+                aria-label="Github"
+              >
+                <div class="btns size-full" />
+                <span class="absolute w-5 md:w-6">
+                  <Github />
+                </span>
+              </a>
+            )}
 
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  class="flex justify-center items-center relative btnsa size-10 md:size-12"
-                  aria-label="Link"
-                >
-                  <div class="btns size-full" />
-                  <span class="absolute w-5 md:w-6">
-                    <Link />
-                  </span>
-                </a>
-              )}
+            {project.link && (
+              <a
+                href={project.link}
+                target="_blank"
+                class="flex justify-center items-center relative btnsa size-10 md:size-12"
+                aria-label="Link"
+              >
+                <div class="btns size-full" />
+                <span class="absolute w-5 md:w-6">
+                  <Link />
+                </span>
+              </a>
+            )}
 
-              {project.media && (
-                <button
-                  onclick={`window.loadGalleryImages(${JSON.stringify(project.media)})`}
-                  class="flex justify-center items-center relative cursor-pointer btnsa size-10 md:size-12"
-                >
-                  <div class="btns size-full" />
-                  <span class="absolute w-5 md:w-6">
-                    {project.type === "gallery" ? <Imagei /> : <Play />}
-                  </span>
-                </button>
-              )}
-            </div>
+            {project.media && (
+              <button
+                onclick={`window.loadGalleryImages(${JSON.stringify(project.media)})`}
+                class="flex justify-center items-center relative cursor-pointer btnsa size-10 md:size-12"
+              >
+                <div class="btns size-full" />
+                <span class="absolute w-5 md:w-6">
+                  {project.type === "gallery" ? <Imagei /> : <Play />}
+                </span>
+              </button>
+            )}
           </div>
+        </div>
 
-          <div class="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span class="bg-gray-800 text-[#1DFF52] text-[10px] md:text-xs font-medium px-2.5 py-0.5 rounded border border-[#1DFF52]/30">
-                {tag}
-              </span>
-            ))}
-          </div>
+        <div class="flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <span class="bg-gray-800 text-[#1DFF52] text-[10px] md:text-xs font-medium px-2.5 py-0.5 rounded border border-[#1DFF52]/30">
+              {tag}
+            </span>
+          ))}
+        </div>
 
-          <p class="text-gray-300 text-sm md:text-base font-normal leading-relaxed grow">
-            {project.description}
-          </p>
-        </article>
-      ))
-    }
+        <p class="text-gray-300 text-sm md:text-base font-normal leading-relaxed grow">
+          {project.description}
+        </p>
+      </article>
+    ))}
   </div>
 
   <style>
