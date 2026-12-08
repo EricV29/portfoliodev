@@ -7,6 +7,11 @@ const NAV_LINKS = [
   { name: "Experiencia", href: "#xp" },
   { name: "Proyectos", href: "#projects" },
   { name: "Formación", href: "#formation" },
+  {
+    name: "Credly ↗",
+    href: "https://www.credly.com/users/eric-villeda",
+    external: true,
+  },
 ];
 ---
 
@@ -50,6 +55,8 @@ const NAV_LINKS = [
       NAV_LINKS.map((link) => (
         <a
           href={link.href}
+          target={link.external ? "_blank" : undefined}
+          rel={link.external ? "noopener noreferrer" : undefined}
           class="nav-link text-base md:text-sm font-medium text-white hover:text-[#1DFF52] transition-colors"
         >
           {link.name}

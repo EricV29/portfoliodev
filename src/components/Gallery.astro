@@ -36,6 +36,51 @@ import Close from "./icons/Close.astro";
 </style>
 
 <script>
+  // Detectar si es link de YouTube
+  function isYouTube(url: string) {
+    return /youtube\.com|youtu\.be/.test(url);
+  }
+
+  // Obtener ID de YouTube
+  function getYouTubeId(url: string) {
+    const regExp =
+      /^.*(?:youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+    const match = url.match(regExp);
+    return match && match[1].length === 11 ? match[1] : null;
+  }
+
+  // Render principal
+  function renderMain(url: string) {
+    const mainContainer = document.querySelector("#gallery .w-full.max-w-3xl");
+    if (!mainContainer) return; // si no existe, salimos
+
+    if (isYouTube(url)) {
+      const ytId = getYouTubeId(url);
+      if (ytId) {
+        mainContainer.innerHTML = `
+      <lite-youtube videoid="${ytId}" class="w-full rounded-lg"></lite-youtube>
+    `;
+      }
+    } else {
+      // Indicador mientras llega la imagen
+      mainContainer.innerHTML = `
+    <div class="media-loader flex justify-center items-center h-40" role="status" aria-label="Cargando imagen">
+      <span class="w-10 h-10 rounded-full border-4 border-white/20 border-t-[#1DFF52] animate-spin"></span>
+    </div>
+    <img id="main-media" src="${url}" class="hidden w-full rounded-lg" alt="Main Media">
+  `;
+      const loader = mainContainer.querySelector(".media-loader");
+      const img = mainContainer.querySelector<HTMLImageElement>("#main-media");
+      const show = () => {
+        loader?.remove();
+        img?.classList.remove("hidden");
+      };
+      img?.addEventListener("load", show);
+      img?.addEventListener("error", show); // deja ver el texto alternativo
+      if (img?.complete) show();
+    }
+  }
+
   (window as any).loadGalleryImages = function (media: any) {
     const mainContainer = document.querySelector("#gallery .w-full.max-w-3xl");
     const container = document.getElementById("thumbnail-container");
@@ -44,37 +89,6 @@ import Close from "./icons/Close.astro";
     if (!mainContainer || !container || !gallery) {
       console.error("No se encontraron los elementos");
       return;
-    }
-
-    // Detectar si es link de YouTube
-    function isYouTube(url: string) {
-      return /youtube\.com|youtu\.be/.test(url);
-    }
-
-    // Obtener ID de YouTube
-    function getYouTubeId(url: string) {
-      const regExp =
-        /^.*(?:youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-      const match = url.match(regExp);
-      return match && match[1].length === 11 ? match[1] : null;
-    }
-
-    // Render principal
-    function renderMain(url: string) {
-      if (!mainContainer) return; // si no existe, salimos
-
-      if (isYouTube(url)) {
-        const ytId = getYouTubeId(url);
-        if (ytId) {
-          mainContainer.innerHTML = `
-        <lite-youtube videoid="${ytId}" class="w-full rounded-lg"></lite-youtube>
-      `;
-        }
-      } else {
-        mainContainer.innerHTML = `
-      <img id="main-media" src="${url}" class="w-full rounded-lg" alt="Main Media">
-    `;
-      }
     }
 
     // Mostrar la primera entrada
@@ -109,8 +123,12 @@ import Close from "./icons/Close.astro";
     gallery.classList.remove("invisible");
     document.body.style.overflow = "hidden";
 
-    // Evento para thumbnails
-    container.addEventListener("click", function (e: MouseEvent) {
+  };
+
+  // Evento para thumbnails (se registra una sola vez)
+  document
+    .getElementById("thumbnail-container")
+    ?.addEventListener("click", function (e: MouseEvent) {
       const target = e.target as HTMLElement;
 
       if (target?.classList?.contains("thumb")) {
@@ -123,7 +141,16 @@ import Close from "./icons/Close.astro";
         }
       }
     });
-  };
+
+  // Precargar la imagen al pasar el cursor, tocar o enfocar
+  document.querySelectorAll<HTMLElement>("[data-preload]").forEach((el) => {
+    const preload = () => {
+      new Image().src = el.dataset.preload!;
+    };
+    ["pointerenter", "pointerdown", "focus"].forEach((type) =>
+      el.addEventListener(type, preload, { once: true }),
+    );
+  });
 
   // Cerrar galería
   document
